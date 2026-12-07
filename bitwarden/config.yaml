@@ -1,5 +1,5 @@
 name: Vaultwarden (Bitwarden) (Forked)
-version: 1.37.5
+version: 1.37.5.1
 slug: bitwarden
 description: Open source password management solution
 url: https://github.com/martinkuhl/addon-bitwarden

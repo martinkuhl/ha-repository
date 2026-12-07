@@ -1,3 +1,18 @@
+## What’s new in 1.37.5.1
+
+Vaultwarden stays at 1.37.5. This release updates the packages in the add-on image.
+
+### Security updates
+
+- nginx 1.26.3-3+deb13u12 (from Debian trixie-security)
+- PostgreSQL client library (libpq5) 17.12-0+deb13u1 (from Debian trixie-security)
+
+### Other changes
+
+- MariaDB client library 1:11.8.9+ds-0+deb13u1
+- Base image ghcr.io/hassio-addons/debian-base 9.6.0
+- The s6 service bundle moved to its new location. This removes the deprecation warning on every start and keeps the add-on working with the next major s6-overlay release.
+
 ## What’s new in 1.37.5
 
 ## Changelog
