@@ -5,7 +5,3 @@ addons:
     repository: martinkuhl/addon-bitwarden
     target: bitwarden
     image: ghcr.io/martinkuhl/bitwarden/{arch}
-  nginxproxymanager:
-    repository: martinkuhl/addon-nginx-proxy-manager
-    target: proxy-manager
-    image: ghcr.io/martinkuhl/nginxproxymanager/{arch}
