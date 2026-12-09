@@ -1,4 +1,4 @@
-# Home Assistant Community Add-on: Vaultwarden (Bitwarden) (Forked)
+# Home Assistant App: Vaultwarden (Bitwarden) (Forked)
 
 [![GitHub Release][releases-shield]][releases]
 ![Project Stage][project-stage-shield]
@@ -37,7 +37,6 @@ email, bank, and other important accounts. USE A PASSWORD MANAGER!
 ## Authors & contributors
 
 The original setup of this repository is by [Franck Nijhof][frenck].
-
 
 [aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
 [amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg

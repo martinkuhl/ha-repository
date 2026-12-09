@@ -1,7 +1,13 @@
 ---
+# Apps served by this repository. On each release, the app's Deploy
+# workflow notifies the Repository Updater, which copies <target>/ from
+# the app repository at the release tag into <target>/ here
+# (.github/scripts/sync-app.sh).
 channel: stable
 addons:
   bitwarden:
     repository: martinkuhl/addon-bitwarden
     target: bitwarden
-    image: ghcr.io/martinkuhl/bitwarden/{arch}
+  alexa_via_airplay:
+    repository: martinkuhl/alexa-via-airplay
+    target: alexa_via_airplay

@@ -1,4 +1,4 @@
-# Home Assistant Community Add-ons (Forked only Vaultwarden)
+# Home Assistant Apps (Forked)
 
 ![Project Stage][project-stage-shield]
 ![Maintenance][maintenance-shield]
@@ -6,31 +6,24 @@
 
 ## About
 
-Home Assistant allows anyone to create add-on repositories to share their
-add-ons for Home Assistant easily. This repository is one of those repositories,
-providing extra Home Assistant add-ons for your installation.
-
-The primary goal of this project is to provide you (as a Home Assistant user)
-with additional, high quality, add-ons that allow you to take your automated
-home to the next level.
+Home Assistant allows anyone to create app repositories to share their
+apps for Home Assistant easily. This repository is one of those repositories,
+providing extra Home Assistant apps for your installation.
 
 ## Installation
 
-In general, there is no need to install this repository on your
-Home Assistant instance. It is activated and added by Home Assistant
-by default.
-
-However, if the repository is missing on your setup, adding this add-ons
-repository to your Home Assistant instance is pretty easy. In the
-Home Assistant add-on store, a possibility to add a repository is provided.
-
-Use the following URL to add this repository:
+In Home Assistant, open **Settings → Apps → App store → ⋮ → Repositories**
+and add this URL:
 
 ```txt
-https://github.com/MartinKuhl/ha-repository
+https://github.com/martinkuhl/ha-repository
 ```
 
-## Add-ons provided by this repository
+Or use this button:
+
+[![Add repository to Home Assistant][add-repository-badge]][add-repository]
+
+## Apps provided by this repository
 
 ### &#10003; [Vaultwarden (Bitwarden)][addon-bitwarden]
 
@@ -42,6 +35,31 @@ https://github.com/MartinKuhl/ha-repository
 ![Supports i386 Architecture][bitwarden-i386-shield]
 
 Open source password management solution
+
+### &#10003; [Alexa via AirPlay][addon-alexa_via_airplay]
+
+![Latest Version][alexa_via_airplay-version-shield]
+![Supports armhf Architecture][alexa_via_airplay-armhf-shield]
+![Supports armv7 Architecture][alexa_via_airplay-armv7-shield]
+![Supports aarch64 Architecture][alexa_via_airplay-aarch64-shield]
+![Supports amd64 Architecture][alexa_via_airplay-amd64-shield]
+![Supports i386 Architecture][alexa_via_airplay-i386-shield]
+
+Expose Amazon Echo speakers as AirPlay 2 receivers
+
+## Support
+
+Each app has its own repository. Please open issues there:
+
+- [Vaultwarden (Bitwarden)][bitwarden-issue]
+- [Alexa via AirPlay][alexa_via_airplay-issue]
+
+## Updates
+
+Each app's release workflow notifies this repository, which then copies the
+app's files from the release tag (see `.addons.yml` and
+`.github/workflows/repository-updater.yaml`). Version badges read the version
+from each app's `config.yaml`.
 
 ## License
 
@@ -67,17 +85,24 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-
-[bitwarden-issue]: https://github.com/MartinKuhl/addon-bitwarden/issues
-[bitwarden-version-shield]: https://img.shields.io/badge/version-v1.35.2-blue.svg
+[add-repository-badge]: https://my.home-assistant.io/badges/supervisor_store.svg
+[add-repository]: https://my.home-assistant.io/redirect/supervisor_store/?repository_url=https%3A%2F%2Fgithub.com%2Fmartinkuhl%2Fha-repository
+[addon-bitwarden]: https://github.com/martinkuhl/addon-bitwarden
+[bitwarden-issue]: https://github.com/martinkuhl/addon-bitwarden/issues
+[bitwarden-version-shield]: https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmartinkuhl%2Fha-repository%2Fmaster%2Fbitwarden%2Fconfig.yaml&query=%24.version&label=version&prefix=v&color=blue
 [bitwarden-aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
 [bitwarden-amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg
 [bitwarden-armhf-shield]: https://img.shields.io/badge/armhf-no-red.svg
 [bitwarden-armv7-shield]: https://img.shields.io/badge/armv7-no-red.svg
 [bitwarden-i386-shield]: https://img.shields.io/badge/i386-no-red.svg
-[awesome-shield]: https://img.shields.io/badge/awesome%3F-yes-brightgreen.svg
-[awesome]: https://awesome-ha.com
-[issue]: https://github.com/hassio-addons/repository/issues
-[license-shield]: https://img.shields.io/github/license/hassio-addons/repository.svg
+[addon-alexa_via_airplay]: https://github.com/martinkuhl/alexa-via-airplay
+[alexa_via_airplay-issue]: https://github.com/martinkuhl/alexa-via-airplay/issues
+[alexa_via_airplay-version-shield]: https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmartinkuhl%2Fha-repository%2Fmaster%2Falexa_via_airplay%2Fconfig.yaml&query=%24.version&label=version&prefix=v&color=blue
+[alexa_via_airplay-aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
+[alexa_via_airplay-amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg
+[alexa_via_airplay-armhf-shield]: https://img.shields.io/badge/armhf-no-red.svg
+[alexa_via_airplay-armv7-shield]: https://img.shields.io/badge/armv7-no-red.svg
+[alexa_via_airplay-i386-shield]: https://img.shields.io/badge/i386-no-red.svg
+[license-shield]: https://img.shields.io/github/license/martinkuhl/ha-repository.svg
 [maintenance-shield]: https://img.shields.io/maintenance/yes/2026.svg
 [project-stage-shield]: https://img.shields.io/badge/project%20stage-production%20ready-brightgreen.svg

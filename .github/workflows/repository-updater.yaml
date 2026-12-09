@@ -3,14 +3,50 @@ name: Repository Updater
 
 # yamllint disable-line rule:truthy
 on:
+  # Sent by each app's Deploy workflow: {"app": "<key in .addons.yml>", "version": "<tag>"}
   repository_dispatch:
     types: ["update"]
+  workflow_dispatch:
+    inputs:
+      app:
+        description: App to copy from its repository
+        required: true
+        type: choice
+        options:
+          - alexa_via_airplay
+          - bitwarden
+      ref:
+        description: Tag or branch to copy (empty for the newest release)
+        required: false
+        type: string
+      dry_run:
+        description: Only show what would change
+        required: false
+        type: boolean
+        default: true
 
-permissions:
-  contents: read
+permissions: {}
+
+concurrency:
+  group: repository-updater
+  cancel-in-progress: false
 
 jobs:
-  workflows:
-    uses: martinkuhl/ha-workflows/.github/workflows/repository-updater.yaml@9f1517e98539b9c50ddc5ad1783c0bf41443db4d # main
-    secrets:
-      UPDATER_TOKEN: ${{ secrets.UPDATER_TOKEN }}
+  sync:
+    name: Copy ${{ github.event.client_payload.app || inputs.app }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: ⤵️ Check out code from GitHub
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The script pushes the copy with this token.
+          persist-credentials: true
+      - name: 🚀 Copy the app files
+        env:
+          APP_NAME: ${{ github.event.client_payload.app || inputs.app }}
+          APP_REF: ${{ github.event.client_payload.version || inputs.ref }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/sync-app.sh "${APP_NAME}" "${APP_REF}"

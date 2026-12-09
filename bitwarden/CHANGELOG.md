@@ -1,4 +1,6 @@
-## What’s new in 1.37.5.1
+# Changelog
+
+## 1.37.5.1
 
 Vaultwarden stays at 1.37.5. This release updates the packages in the add-on image.
 
@@ -13,9 +15,10 @@ Vaultwarden stays at 1.37.5. This release updates the packages in the add-on ima
 - Base image ghcr.io/hassio-addons/debian-base 9.6.0
 - The s6 service bundle moved to its new location. This removes the deprecation warning on every start and keeps the add-on working with the next major s6-overlay release.
 
-## What’s new in 1.37.5
+## 1.37.5
 
-## Changelog
+### Changelog
+
 - Check upstream https://github.com/dani-garcia/vaultwarden/releases/tag/1.37.5
 
 ### Security Fixes
@@ -36,6 +39,7 @@ This update is required for web vault 2026.7.1+ to turn two-step login methods o
 - Configuration: invalid values now stop startup with an error. Numeric options have tighter types, so negative or too large values are rejected, for example above 65535 for LOGIN_RATELIMIT_MAX_BURST, TRASH_AUTO_DELETE_DAYS, EVENTS_DAYS_RETAIN or SMTP_TIMEOUT, or above 255 for EMAIL_ATTEMPTS_LIMIT. The rate limit *_SECONDS and *_MAX_BURST options, DATABASE_TIMEOUT and DATABASE_IDLE_TIMEOUT must be at least 1, DATABASE_MIN_CONNS can't be larger than DATABASE_MAX_CONNS, and DUO_CONTEXT_PURGE_SCHEDULE and PURGE_INCOMPLETE_SSO_AUTH must be empty or a valid cron expression.
 
 ### What's Changed
+
 - Close WebSocket connections that stop responding
 - Validate the Duo and SSO purge schedules on startup
 - docs: fix "runnning" typo in playwright README
